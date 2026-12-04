@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>العقرب السندال | تصميم برامج الحاسب</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5ead7;--card:#fffaf0;--card2:#eddfc6;--tx:#3b2414;--mut:#7a5f48;--a:#6b3f1d;--b:#b8893b;--ok:#1f9d6b;--bad:#c0392b;--ln:#6b3f1d33;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 15% 0,#fffaf0 0,transparent 45%),radial-gradient(circle at 90% 30%,#e8d3ad 0,transparent 40%),var(--bg);color:var(--tx);font-family:Cairo,Tahoma,Arial,sans-serif;line-height:1.8;min-height:100vh;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,header,footer{position:relative;z-index:1;max-width:1100px;margin:auto;padding:0 16px}
+.hero{text-align:center;padding:36px 0 18px;perspective:900px}
+.orb{width:130px;height:130px;margin:0 auto 10px;position:relative;transform-style:preserve-3d;animation:spin 9s linear infinite}
+.orb i{position:absolute;inset:0;border:3px solid var(--a);border-radius:50%;box-shadow:0 0 22px var(--a),inset 0 0 22px var(--a)}
+.orb i:nth-child(2){transform:rotateY(60deg);border-color:var(--b)}.orb i:nth-child(3){transform:rotateY(120deg)}
+.orb b{position:absolute;inset:0;display:grid;place-items:center;font-size:62px;transform:translateZ(1px)}
+@keyframes spin{to{transform:rotateX(-12deg) rotateY(360deg)}}
+h1{font-size:clamp(32px,7vw,52px);font-weight:700;letter-spacing:.5px;margin:0;line-height:1.15;color:var(--a)}
+.sub{color:var(--mut);font-size:clamp(15px,3.6vw,20px);margin:4px 0 0}
+.sub b{color:var(--a)}
+.tabs{display:flex;gap:10px;justify-content:center;margin:22px 0;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;color:var(--tx)}
+.tab,.chip{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:10px 22px;font-weight:700;transition:.2s}
+.tab:hover,.chip:hover{transform:translateY(-3px)}
+.tab.on,.chip.on{background:linear-gradient(135deg,#4a2a14,#8b5a2b);color:#fff;border-color:#b8893b;box-shadow:0 8px 24px #6b3f1d55}
+section{display:none}section.on{display:block;animation:in .5s}
+@keyframes in{from{opacity:0;transform:translateY(16px) rotateX(8deg)}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;perspective:1000px;margin-bottom:20px}
+.tilt{transform-style:preserve-3d;transition:transform .15s ease-out,box-shadow .2s;will-change:transform}
+.ch{position:relative;background:linear-gradient(145deg,var(--card2),var(--card));border:1px solid var(--ln);border-radius:18px;padding:18px 14px;text-align:center;box-shadow:0 10px 26px #0005}
+.ch .n{display:block;font-size:34px;font-weight:900;color:var(--a);transform:translateZ(30px)}
+.ch span{font-weight:700;font-size:15px;transform:translateZ(18px);display:block}
+.ch.on{outline:2px solid var(--b);box-shadow:0 0 30px #b8893b88}
+.panel{background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:22px;margin-bottom:24px}
+.panel{box-shadow:0 10px 30px #6b3f1d22;border-top:4px solid var(--b)}.panel h2{margin:0 0 8px;color:var(--a)}
+.panel li{margin:8px 0;font-size:17px}
+.panel ul{padding-inline-start:22px}
+.panel [contenteditable=true]{outline:2px dashed var(--b);border-radius:10px;padding:8px 8px 8px 8px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.sm{background:var(--card2);border:1px solid var(--ln);border-radius:10px;padding:6px 14px;font-size:14px}
+.ch.dn::after{content:"✓";position:absolute;top:8px;inset-inline-start:10px;background:var(--ok);color:#fff;width:24px;height:24px;border-radius:50%;line-height:24px;font-size:14px;transform:translateZ(30px)}
+.tip{background:#b8893b22;border-inline-start:4px solid var(--b);border-radius:10px;padding:8px 14px;margin:0 0 16px;font-weight:700}
+.viz{display:grid;gap:16px;margin-bottom:16px}.vr h4{margin:0 0 8px;font-size:15px;color:var(--mut)}
+.fl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.ar{color:var(--b);font-size:22px;font-weight:900}
+.sh{display:inline-grid;place-items:center;text-align:center;font-weight:700;font-size:14px;line-height:1.4;padding:10px 16px;min-width:88px;color:#3b2414;background:var(--card2);border:2px solid var(--b);transition:.2s;cursor:default}
+.sh small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
+.sh:hover{transform:translateY(-4px) scale(1.05);box-shadow:0 8px 18px #6b3f1d33}
+.sh.oval{border-radius:999px;padding:10px 22px}.sh.rect{border-radius:8px}.sh.pill{border-radius:999px;background:var(--card)}
+.sh.diam{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);border:0;background:var(--b);color:#fff;min-width:120px;min-height:90px;padding:22px 30px}.sh.diam small{color:#fff}
+.sh.para{clip-path:polygon(12% 0,100% 0,88% 100%,0 100%);border:0;background:#dcbf85;padding:12px 30px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+select{font:inherit;background:var(--card);color:var(--tx);border:1px solid var(--ln);border-radius:12px;padding:9px 12px}
+.stats{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--ln);padding:10px 0;margin-bottom:14px}
+.stats div.row{display:flex;gap:14px;flex-wrap:wrap;font-weight:700}
+.stats em{color:var(--a);font-style:normal}
+.pg{height:9px;background:var(--card2);border-radius:9px;overflow:hidden;margin-top:6px}
+.pg i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--b),var(--a));transition:width .4s}
+.q{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:16px;margin-bottom:14px}
+.q .meta{font-size:13px;color:var(--mut);display:flex;gap:8px;margin-bottom:4px}
+.q .meta span{background:var(--card2);border-radius:8px;padding:0 10px}
+.q h3{margin:0 0 10px;font-size:18px;line-height:1.7}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;background:var(--card2);border:1px solid var(--ln);border-radius:12px;padding:10px 14px;transition:.15s}
+.opt:hover:not(:disabled){transform:translateX(-4px);border-color:var(--a)}
+.opt:disabled{cursor:default;color:var(--tx)}
+.opt.ok{background:#2ee59d33;border-color:var(--ok)}.opt.no{background:#ff4d6d33;border-color:var(--bad)}
+.ex{display:none;margin-top:10px;padding:10px 14px;border-radius:12px;background:#ffb31f1f;border-inline-start:4px solid var(--b)}
+.q.done .ex{display:block}
+.res{display:none;text-align:center;font-size:20px;font-weight:900;padding:18px;border-radius:18px;background:linear-gradient(135deg,#4a2a14,#8b5a2b);color:#f7e7c3;margin:14px 0}
+footer{text-align:center;padding:30px 16px calc(30px + env(safe-area-inset-bottom,0px));margin-top:30px;border-top:1px solid var(--ln)}
+.soc{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.soc a{color:#fff;text-decoration:none;font-weight:700;padding:10px 20px;border-radius:14px;display:flex;gap:8px;align-items:center;transition:.2s;box-shadow:0 6px 18px #0005}
+.soc a:hover{transform:translateY(-4px) scale(1.05)}
+.wa{background:#25d366}.fb{background:#1877f2}.ig{background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af)}
+.soc svg{width:22px;height:22px;fill:#fff}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<header class="hero">
+  <div class="orb" aria-hidden="true"><i></i><i></i><i></i><b>🦂</b></div>
+  <h1>العقرب السندال</h1>
+  <p class="sub">تصميم برامج الحاسب · الفرقة الثالثة · <b>نظم معلومات إدارية</b></p>
+  <div class="tabs">
+    <button class="tab on" data-s="sum">📚 ملخصات الفصول</button>
+    <button class="tab" data-s="bank">🎯 بنك الأسئلة (100)</button>
+  </div>
+</header>
+<main>
+<section id="sum" class="on">
+  <div style="margin-bottom:14px;font-weight:700"><span id="prTx"></span><div class="pg"><i id="prBar"></i></div></div>
+  <div class="cards" id="chCards"></div>
+  <div class="panel">
+    <h2 id="chTitle"></h2>
+    <div class="tip" id="chTip"></div>
+    <div class="viz" id="chViz"></div>
+    <ul id="chList"></ul>
+    <div class="tools">
+      <button class="sm" id="doneBtn"></button>
+      <button class="sm" id="testBtn">🎯 اختبر نفسك في هذا الفصل</button>
+    </div>
+  </div>
+</section>
+<section id="bank">
+  <div class="stats">
+    <div class="row"><span>الأسئلة: <em id="sT">0</em></span><span>المُجاب: <em id="sA">0</em></span><span>الصحيح: <em id="sC">0</em></span><span>الدرجة: <em id="sP">0%</em></span></div>
+    <div class="pg"><i id="pg"></i></div>
+  </div>
+  <div class="bar" id="typeBar"></div>
+  <div class="bar"><select id="chSel"></select><button class="sm" id="reset">🔄 إعادة المحاولة</button></div>
+  <div class="res" id="res"></div>
+  <div id="qs"></div>
+</section>
+</main>
+<footer>
+  <b>تواصل معنا</b>
+  <div class="soc">
+    <a class="wa" href="https://wa.me/201117632401" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.300-5-4.500-.1-.2-1.200-1.600-1.200-3s.8-2.100 1-2.400c.3-.3.600-.3.800-.3h.6c.2 0 .4 0 .6.500l.8 2c.1.2.1.400 0 .600l-.4.600-.3.400c-.1.200-.3.400-.1.700.2.300.800 1.300 1.700 2.100 1.100 1 2.100 1.300 2.400 1.500.3.100.5.100.7-.1l.9-1.100c.2-.3.400-.2.700-.1l1.900.9c.3.100.5.200.5.300.100.200.100.800-.1 1.500z"/></svg>واتساب</a>
+    <a class="fb" href="https://www.facebook.com/share/16VtQgW5rKn/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M13.5 22v-8h2.700l.5-3.300h-3.200V8.600c0-1 .4-1.700 1.800-1.700h1.500V4a20 20 0 0 0-2.300-.1c-2.300 0-3.900 1.400-3.900 4v2.300H7.500V14h2.600v8z"/></svg>فيسبوك</a>
+    <a class="ig" href="https://www.instagram.com/xx__abn_sayed__xx?avpt=MWo3eWc2dHB3cG11eg==" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3.500A4.500 4.500 0 1 1 7.500 12 4.500 4.500 0 0 1 12 7.500zm0 2A2.500 2.500 0 1 0 14.500 12 2.500 2.500 0 0 0 12 9.500zM17.300 5.800a1 1 0 1 1-1 1 1 1 0 0 1 1-1z"/></svg>إنستغرام</a>
+  </div>
+  <p style="color:var(--mut);margin:14px 0 0">🦂 العقرب السندال · واتساب: <bdi dir="ltr">+201117632401</bdi></p>
+</footer>
+
+<script>
+const CH=[
+{t:"مقدمة في تصميم برامج الحاسب",s:[
+"تصميم البرامج عملية منهجية تضع خطة تفصيلية لبرمجيات تلبي احتياجات المستخدمين، وتبدأ بعد تحليل المتطلبات.",
+"أهدافه: الكفاءة، المرونة وقابلية التوسع، القابلية للصيانة، وإعادة الاستخدام.",
+"المراحل: التحليل ← التصميم العام (High-Level) ← التصميم التفصيلي ← التنفيذ ← التكامل ← الاختبار ← النشر ← الصيانة.",
+"التصميم الجيد يقلل الأخطاء والوقت والتكلفة ويسهّل التحديث لاحقاً.",
+"الأدوات: Lucidchart لخرائط التدفق، Sketch للنماذج الأولية للواجهات، و C++ للتطبيقات عالية الأداء مثل الألعاب.",
+"التوثيق والمراجعة يضمنان اتساق التصميم مع التنفيذ."]},
+{t:"المشكلات البرمجية وخرائط التدفق",s:[
+"المشكلة البرمجية: موقف يتطلب حلاً برمجياً لتلبية احتياج أو تحقيق هدف محدد، وأول خطوة جمع المتطلبات وتحليلها.",
+"خريطة التدفق مخطط بياني يوضح تسلسل خطوات الحل.",
+"الرموز: بيضاوي = بداية/نهاية، مستطيل = عملية، معين = قرار، متوازي أضلاع = إدخال/إخراج، سهم = اتجاه التدفق.",
+"الهياكل الأساسية: التسلسل (Sequence)، الاختيار (Selection)، التكرار (Repetition).",
+"الخوارزمية خطوات واضحة ومحددة ومرتبة وتنتهي بنتيجة.",
+"التحويل لخوارزمية: تحليل الخريطة ثم كتابة الخطوات بترتيب منطقي وتحديد التحكم والتوثيق."]},
+{t:"أساسيات البرمجة",s:[
+"لغات البرمجة ثلاثة أنواع رئيسية: لغة الآلة (أصفار وواحدات)، ولغة التجميع Assembly، واللغات عالية المستوى مثل Java و C++ و Python.",
+"المبدأ الأساسي: مدخلات (Inputs) ← عمليات (Processing) ← مخرجات (Outputs).",
+"أنواع البيانات: int للصحيحة، float/double للعشرية، string للنصوص، char للحرف، bool للمنطقية، والثوابت لا تتغير.",
+"المتغير له اسم ونوع وقيمة ونطاق (Scope).",
+"العوامل: حسابية (+ - * / %)، مقارنة (== != > <)، منطقية (&& || !)، إسناد (=).",
+"في C++ يبدأ التنفيذ من main()، ونستخدم cin للإدخال و cout للإخراج، والتعليقات // و /* */ يتجاهلها المترجم."]},
+{t:"التحكم في تدفق البرنامج",s:[
+"الجمل الشرطية: if و if-else و else if و switch-case لاتخاذ القرارات.",
+"switch تفحص قيمة واحدة مقابل عدة حالات، و break تمنع الانتقال للحالة التالية، و default للحالة الافتراضية.",
+"التكرارات: for (عدد معروف)، while (يفحص الشرط أولاً)، do-while (ينفذ مرة على الأقل).",
+"break تُنهي الحلقة، و continue تتخطى التكرار الحالي فقط، ويمكن تداخل الحلقات.",
+"الدوال: تعيد قيمة (return)، لا تعيد قيمة (void)، أو تكرارية تستدعي نفسها.",
+"تمرير المعاملات: بالقيمة (نسخة) أو بالإشارة & (تعديل الأصل)."]},
+{t:"تحويل التصميم إلى برامج بسيطة",s:[
+"خطوات التحويل: فهم الخريطة ← ترجمة الرموز لتعليمات ← كتابة الكود ← التجربة والتعديل.",
+"المعين يُترجم إلى if، والتكرار إلى for/while، والإدخال/الإخراج إلى cin/cout.",
+"حل مشكلة حقيقية: فهم المشكلة ← تصميم الحل ← كتابة البرنامج ← اختبار البرنامج (مثل متوسط الدرجات = المجموع ÷ العدد).",
+"أنواع الأخطاء: نحوية (Syntax)، وقت التشغيل (Runtime)، منطقية (Logical).",
+"أدوات التصحيح: Debugger، نقاط التوقف (Breakpoints)، وتتبع المكدس (Stack Trace).",
+"الاختبار بمدخلات متنوعة ضروري حتى لو نجح التجميع."]}];
+const EX=[[
+"عملية التصميم: تحليل (جمع المتطلبات وفهمها) ثم تخطيط (الموارد والجدول والمهام)، وتكاملهما أساس نجاح التصميم.",
+"الكفاءة: استخدام الذاكرة والمعالج والوقت بأفضل شكل، وكتابة كود نظيف سهل القراءة.",
+"المرونة: سهولة إدخال التغييرات عند تغير المتطلبات أو التقنية. قابلية التوسع: النمو مع زيادة المستخدمين والبيانات.",
+"من طرق تحقيقها: التصميم الموجّه للخدمات (SOA) والتصميم المعتمد على الوحدات (Modules) الذي يسهّل إعادة استخدام الكود.",
+"التنفيذ يحوّل التصميم إلى كود، والتكامل يجمع الوحدات، والاختبار يكشف الأخطاء، والنشر يطلق البرنامج، والصيانة تصلحه وتحسّنه.",
+"أدوات التصميم: أدوات معمارية، لغات تصميم وبرمجة، أدوات إدارة المشروع، والنماذج الأولية (Prototypes) لاختبار الأفكار مبكراً.",
+"التكامل بين التصميم والتنفيذ: تحويل التصميم إلى كود، والتحقق من التوافق بينهما، وتقليل التعقيد وإدارة المخاطر، وإعادة استخدام الأكواد.",
+"التوثيق (Documentation) يسجل القرارات، والمراجعة (Review) تكشف العيوب مبكراً، وبتكاملهما ترتفع الجودة."],[
+"أمثلة مشكلات: بطء النظام مع كثرة المستخدمين، أو تحسين أداء نظام المخزون. نتعرف عليها باختبار النظام تحت ظروف متنوعة وتحليل تقارير الأخطاء.",
+"خطوات بناء الخريطة: تحديد المشكلة، تحديد الخطوات الرئيسية، ثم تحديد القرارات والشروط.",
+"التسلسل: خطوات متتالية بلا تفرع، تناسب العمليات البسيطة.",
+"الاختيار: يعتمد على شرط (نعم/لا) ويتفرع إلى مسارين، مثل مقارنة X و Y لمعرفة الأكبر.",
+"التكرار: إعادة خطوات حتى يتحقق شرط، مثل جمع مجموعة أعداد.",
+"خصائص الخوارزمية الجيدة: واضحة، محددة الخطوات، منتهية، وتعطي نتيجة صحيحة.",
+"خطوات تحويل الخريطة إلى خوارزمية: تحليل الخريطة، كتابة الخطوات بترتيب منطقي، تحديد التدفق والتحكم، ثم التوثيق والتوضيح."],[
+"المدخلات: بيانات يستقبلها البرنامج (مثل لوحة المفاتيح)، والمخرجات: النتائج المعروضة، والعمليات: المعالجة بينهما.",
+"لغة الآلة هي الوحيدة التي يفهمها الحاسوب مباشرة، ولغة التجميع تحتاج مجمّعاً (Assembler) لترجمتها، واللغات عالية المستوى أقرب للإنجليزية.",
+"الأنواع: int أعداد صحيحة، float/double أعداد عشرية، string نصوص، char حرف واحد، bool قيم منطقية.",
+"تعريف المتغير: نوع ثم اسم ثم قيمة اختيارية، مثل int age = 20;",
+"نطاق المتغير: محلي داخل الدالة أو الكتلة، وعام يُرى في كل البرنامج.",
+"المتغير تتغير قيمته أثناء التنفيذ، أما الثابت (const) فتبقى قيمته ثابتة.",
+"العوامل: الحسابية للحساب، والمقارنة تعطي true/false، والمنطقية تجمع الشروط، والإسناد يعطي قيمة للمتغير.",
+"التعليقات: // لسطر واحد و /* */ لعدة أسطر، وهي للتوضيح فقط.",
+"هيكل برنامج C++: مكتبات #include، ثم الدالة main()، ثم جمل تنفيذية تنتهي بـ ; مع التعليقات."],[
+"if تنفذ كوداً عند تحقق الشرط، و if-else تحدد مسارين، و else if تضيف شروطاً متعددة (مثل تقدير الدرجات).",
+"switch تعمل مع القيم العددية والحروف، و default تُنفذ إذا لم تطابق أي حالة.",
+"حلقة for تتكون من تهيئة؛ شرط؛ زيادة، وتناسب العدد المعروف من التكرارات.",
+"while تفحص الشرط قبل التنفيذ فقد لا تنفذ أبداً، أما do-while فتنفذ مرة على الأقل.",
+"الحلقات المتداخلة: حلقة داخل حلقة، مفيدة للجداول والأنماط.",
+"فوائد الدوال: تقسيم البرنامج، إعادة الاستخدام، وسهولة القراءة والصيانة.",
+"تعريف الدالة: نوع الإرجاع والاسم والمعاملات، ثم نستدعيها باسمها.",
+"الدالة التكرارية تحتاج حالة أساسية توقف الاستدعاء الذاتي."],[
+"مثال فردي/زوجي: إدخال عدد بـ cin ثم if على باقي القسمة n % 2.",
+"مثال الخصم: إدخال السعر ونسبة الخصم ثم حساب السعر النهائي.",
+"مثال المتوسط: إدخال عدد الدرجات، حلقة لجمعها، ثم قسمة المجموع على العدد.",
+"اكتشاف الأخطاء: قراءة رسائل المترجم، طباعة قيم المتغيرات، والاختبار بمدخلات متنوعة.",
+"تصحيح الخطأ: تحديد السبب ثم التعديل ثم إعادة الاختبار.",
+"المصحح (Debugger) يشغّل البرنامج خطوة بخطوة مع نقاط التوقف لمراقبة المتغيرات."]];
+EX.forEach((a,i)=>CH[i].s.push(...a));
+
+// صح/خطأ: [فصل, العبارة, صحيحة؟, التفسير]
+const TF=[
+[1,"يبدأ تصميم البرامج بعد مرحلة تحليل المتطلبات.",1,"يُترجم التحليل إلى بنية نظامية واضحة."],
+[1,"التصميم الجيد يزيد من الأخطاء البرمجية.",0,"التصميم الجيد يقلل الأخطاء ويوضح رؤية عمل البرنامج."],
+[1,"يقتصر تصميم البرامج على كتابة الكود فقط.",0,"يشمل أيضاً العلاقات بين المكونات والبيانات والواجهات."],
+[1,"قابلية التوسع تعني قدرة النظام على استيعاب زيادة المستخدمين أو البيانات.",1,"هي أحد أهداف التصميم الرئيسية."],
+[1,"يتم في مرحلة التصميم العام تقسيم النظام إلى وحدات رئيسية.",1,"أما التفصيلي فيحدد الخوارزميات وهياكل البيانات."],
+[1,"يتم تحويل التصميم إلى كود في مرحلة التحليل.",0,"التحويل لكود يحدث في مرحلة التنفيذ."],
+[1,"التكامل بين الوحدات يتم بعد مرحلة النشر.",0,"التكامل يتم قبل النشر."],
+[1,"تُعد Python اللغة الأشهر لألعاب الأداء العالي.",0,"C++ هي الشائعة للأنظمة عالية الأداء كالألعاب."],
+[1,"تُستخدم النماذج الأولية (Prototypes) لاختبار الأفكار وجمع الملاحظات.",1,"تكشف العيوب مبكراً قبل التنفيذ."],
+[1,"في مرحلة الصيانة يتم تحديث البرنامج وتحسينه بعد النشر.",1,"الصيانة مستمرة طوال عمر البرنامج."],
+[2,"المشكلة البرمجية موقف يتطلب حلاً برمجياً لتلبية احتياجات محددة.",1,"هذا هو التعريف الأفضل."],
+[2,"خريطة التدفق وصف نصي دون أي رسومات.",0,"هي مخطط بياني لتسلسل الخطوات."],
+[2,"الشكل البيضاوي يمثل بداية ونهاية خريطة التدفق.",1,"يسمى أيضاً رمز الطرفية Terminator."],
+[2,"يُستخدم المعين لتمثيل العمليات الحسابية.",0,"المعين للقرار أو الشرط، والمستطيل للعمليات."],
+[2,"من الهياكل الأساسية للتحكم: التسلسل والاختيار والتكرار.",1,"هذه هي الهياكل الثلاثة."],
+[2,"في هيكل التسلسل تُنفذ الخطوات واحدة تلو الأخرى بالترتيب.",1,"لا يوجد تفرع أو تكرار."],
+[2,"يجب أن تكون خطوات الخوارزمية الجيدة غامضة لتناسب أي مشكلة.",0,"يجب أن تكون واضحة ومحددة ومنتهية."],
+[2,"أول خطوة في بناء خريطة التدفق هي تحديد المشكلة.",1,"ثم تحديد الخطوات الرئيسية فالقرارات."],
+[2,"السهم في خريطة التدفق يبين اتجاه سير العمليات.",1,"يربط الرموز ببعضها."],
+[2,"تتحول خريطة التدفق إلى خوارزمية بكتابة خطواتها بترتيب منطقي.",1,"مع تحديد التحكم والتوثيق."],
+[3,"تُستخدم cout لعرض المخرجات في لغة C++.",1,"و cin للإدخال."],
+[3,"يُستخدم النوع int لتخزين الأعداد العشرية.",0,"int للصحيحة، أما العشرية فـ float أو double."],
+[3,"النوع bool يخزن قيمة true أو false.",1,"هو النوع المنطقي."],
+[3,"يمكن تغيير قيمة الثابت (Constant) أثناء تنفيذ البرنامج.",0,"قيمة الثابت لا تتغير."],
+[3,"المتغير له اسم ونوع وقيمة.",1,"وله أيضاً نطاق يحدد مكان استخدامه."],
+[3,"العامل == يُستخدم للإسناد.",0,"== للمقارنة، أما الإسناد فبالعامل =."],
+[3,"التعليقات تُنفذ كتعليمات عند تشغيل البرنامج.",0,"يتجاهلها المترجم وهي للتوضيح فقط."],
+[3,"يمثل العامل && عملية «و» المنطقية.",1,"و || تمثل «أو»."],
+[3,"يبدأ تنفيذ برنامج C++ من الدالة main().",1,"هي نقطة الدخول."],
+[3,"تتكون عملية البرمجة الأساسية من مدخلات وعمليات ومخرجات.",1,"هذا هو النموذج الأساسي."],
+[4,"تُستخدم جملة if لتكرار تنفيذ كود معين.",0,"if للتحقق من شرط، والتكرار من وظيفة الحلقات."],
+[4,"تُنفذ جملة else كود بديلاً إذا كان شرط if خاطئاً.",1,"تمثل المسار الثاني."],
+[4,"تُستخدم break في switch لمنع تنفيذ الحالات التالية.",1,"وإلا يحدث انتقال تلقائي."],
+[4,"حلقة while تضمن التنفيذ مرة واحدة على الأقل.",0,"ذلك من خصائص do-while."],
+[4,"حلقة do-while تنفذ الكود مرة قبل فحص الشرط.",1,"الفحص يتم بعد التنفيذ."],
+[4,"تُستخدم حلقة for عادة عندما يكون عدد التكرارات معروفاً مسبقاً.",1,"مثل العد من 1 إلى 10."],
+[4,"العبارة continue تنهي الحلقة وتخرج منها.",0,"continue تتخطى التكرار الحالي فقط، والخروج بـ break."],
+[4,"الدالة من النوع void تعيد قيمة.",0,"void لا تعيد قيمة."],
+[4,"الدالة التكرارية (Recursive) هي دالة تستدعي نفسها.",1,"وتحتاج شرط توقف."],
+[4,"في التمرير بالقيمة تتغير القيمة الأصلية للمتغير.",0,"يتغير الأصل في التمرير بالإشارة فقط."],
+[5,"أول خطوة في تحويل خريطة التدفق إلى كود هي فهم الخريطة.",1,"ثم ترجمة الرموز فكتابة الكود."],
+[5,"الخطأ النحوي (Syntax Error) يمنع تجميع البرنامج.",1,"مثل نسيان الفاصلة المنقوطة."],
+[5,"الخطأ المنطقي تكتشفه رسالة من المترجم دائماً.",0,"البرنامج يعمل لكن بنتيجة خاطئة فيُكتشف بالاختبار."],
+[5,"تُوقف نقاط التوقف (Breakpoints) التنفيذ عند سطر محدد.",1,"لفحص قيم المتغيرات."],
+[5,"يعرض Stack Trace تسلسل استدعاء الدوال عند حدوث الخطأ.",1,"يساعد على تحديد موضع الخطأ."],
+[5,"لا حاجة لاختبار البرنامج إذا نجح التجميع.",0,"قد يحوي أخطاء منطقية أو وقت تشغيل."],
+[5,"القسمة على صفر مثال على خطأ وقت التشغيل.",1,"يظهر أثناء التنفيذ."],
+[5,"يمكن ترجمة رمز المعين في خريطة التدفق إلى جملة if.",1,"لأنه يمثل القرار."],
+[5,"الخطوة الأولى لحل مشكلة حقيقية هي اختبار البرنامج.",0,"الأولى هي فهم المشكلة."],
+[5,"المصحح (Debugger) يتيح تتبع التنفيذ سطراً بسطر.",1,"من أدوات اكتشاف الأخطاء."]];
+
+// اختيار من متعدد: [فصل, السؤال, الخيارات, رقم الصحيح, التفسير]
+const MC=[
+[1,"ما أول مرحلة في مراحل تصميم البرامج؟",["التصميم التفصيلي","التحليل","التنفيذ","النشر"],1,"التحليل يجمع ويفهم المتطلبات."],
+[1,"ما هدف مرحلة التصميم العام (High-Level)؟",["كتابة الكود","تقسيم النظام إلى وحدات رئيسية","الاختبار النهائي","إدارة المخاطر"],1,"تحدد الهيكل العام للنظام."],
+[1,"في أي مرحلة تُحدد الخوارزميات وهياكل البيانات؟",["التحليل","التصميم التفصيلي","التنفيذ","الصيانة"],1,"التفصيلي يصف داخل كل وحدة."],
+[1,"أي مرحلة تشمل دمج وحدات البرنامج معاً؟",["التحليل","التصميم التفصيلي","التكامل","النشر"],2,"التكامل يجمع الوحدات قبل النشر."],
+[1,"ما الهدف الأساسي من مرحلة الاختبار؟",["تحديد المتطلبات","تصميم الخوارزميات","التأكد من عمل البرنامج وفق المواصفات","إدارة المخاطر"],2,"الاختبار يطابق الناتج مع المواصفات."],
+[1,"أي لغة مناسبة لأنظمة الأداء العالي مثل الألعاب؟",["Java","Python","C++","Ruby"],2,"C++ سريعة وتتحكم بالموارد."],
+[1,"أي أداة تُستخدم لإنشاء نماذج أولية تفاعلية للواجهات؟",["Visio","Sketch","Git","JIRA"],1,"Sketch أداة تصميم واجهات."],
+[1,"أي أداة تُستخدم شائعاً لرسم خرائط التدفق؟",["Figma","Lucidchart","JIRA","Confluence"],1,"Lucidchart للمخططات والتدفق."],
+[1,"ما المرحلة التي يُحدَّث فيها البرنامج بعد نشره؟",["التحليل","الاختبار","التكامل","الصيانة"],3,"الصيانة تصحح وتحسن بعد النشر."],
+[1,"ماذا تعني القابلية للصيانة؟",["زيادة حجم الكود","سهولة التحديث دون التأثير على بقية النظام","إلغاء التوثيق","تقليل المستخدمين"],1,"تصميم بسيط ومنظم يسهل تعديله."],
+[2,"أي رمز يمثل البداية والنهاية في خريطة التدفق؟",["المستطيل","المعين","الشكل البيضاوي","السهم"],2,"البيضاوي هو رمز الطرفية."],
+[2,"أي رمز يمثل اتخاذ قرار بناءً على شرط؟",["السهم","المستطيل","البيضاوي","المعين"],3,"المعين يتفرع إلى نعم/لا."],
+[2,"أي رمز يمثل عملية معالجة أو حساب؟",["المستطيل","المعين","البيضاوي","السهم"],0,"المستطيل للعمليات."],
+[2,"أي مما يلي ليس من الهياكل الأساسية للتحكم؟",["التسلسل","الاختيار","التكرار","الترجمة"],3,"الهياكل: تسلسل واختيار وتكرار."],
+[2,"ما خاصية الخوارزمية الجيدة؟",["الغموض","الوضوح وانتهاء الخطوات","عدد لا نهائي من الخطوات","الاعتماد على الحدس"],1,"يجب أن تكون محددة ومنتهية."],
+[2,"ما الخطوة الأولى عند بناء خريطة تدفق؟",["رسم المخطط","تحديد المشكلة","اختبار الحل","تنفيذ الخريطة"],1,"نحدد المشكلة قبل أي رسم."],
+[2,"ما وظيفة الأسهم في خريطة التدفق؟",["تمثيل القرارات","تمثيل العمليات","توضيح اتجاه سير التدفق","تحديد البداية"],2,"تصل الرموز وتبين الترتيب."],
+[2,"أي هيكل يناسب «حساب مجموع الأعداد من 1 إلى 10»؟",["التسلسل فقط","التكرار","الاختيار فقط","لا شيء"],1,"تتكرر عملية الجمع."],
+[2,"أي مما يلي يُعد مشكلة برمجية؟",["إعادة تصميم شعار","تحسين أداء نظام إدارة المخزون","تحديد ميزانية","تنظيم حدث"],1,"حل يتطلب برمجة."],
+[2,"كيف نحوّل خريطة التدفق إلى خوارزمية؟",["حذف الرموز","كتابة الخطوات بترتيب منطقي","تنفيذها فوراً","تجاهل القرارات"],1,"بعد تحليل الخريطة وتحديد التحكم."],
+[3,"أي أمر يُستخدم لعرض المخرجات في C++؟",["cin","cout","main","int"],1,"cout للإخراج."],
+[3,"أي أمر يُستخدم لقراءة المدخلات في C++؟",["cout","print","cin","echo"],2,"cin للإدخال."],
+[3,"أي نوع مناسب لتخزين العدد 3.14؟",["int","bool","char","double"],3,"double أو float للعشرية."],
+[3,"أي نوع يخزن القيمتين true و false؟",["int","bool","string","char"],1,"bool منطقي."],
+[3,"ما عامل الإسناد؟",["==","=","!=","&&"],1,"= يعطي قيمة للمتغير."],
+[3,"أي عامل يفحص تساوي قيمتين؟",["=","==","+=","%"],1,"== للمقارنة."],
+[3,"كيف يُكتب تعليق سطر واحد في C++؟",["#","//","--","<!-- -->"],1,"// تعليق سطر واحد."],
+[3,"من أين يبدأ تنفيذ برنامج C++؟",["أول دالة معرّفة","الدالة main()","آخر سطر","التعليقات"],1,"main نقطة البداية."],
+[3,"ما ناتج 7 % 3؟",["2","1","3","0"],1,"% يعطي باقي القسمة = 1."],
+[3,"أي سطر يضم مكتبة الإدخال والإخراج؟",["#include <iostream>","using main;","import io","#define cout"],0,"iostream تحوي cin و cout."],
+[4,"أي جملة تناسب الاختيار بين عدة حالات لقيمة واحدة؟",["for","switch","while","return"],1,"switch-case تقارن بحالات."],
+[4,"أي حلقة تنفذ مرة واحدة على الأقل؟",["for","while","do-while","if"],2,"الفحص بعد التنفيذ."],
+[4,"كم مرة تتكرر for (int i=0; i<3; i++)؟",["2","3","4","لا نهائي"],1,"i = 0 و 1 و 2."],
+[4,"أي عبارة تُستخدم للخروج من الحلقة؟",["continue","break","skip","exit"],1,"break تنهي الحلقة."],
+[4,"ماذا تفعل العبارة continue؟",["تنهي البرنامج","تخرج من الحلقة","تتخطى التكرار الحالي","تعيد الدالة"],2,"ينتقل إلى التكرار التالي."],
+[4,"أي نوع دوال لا يعيد قيمة؟",["int","void","double","bool"],1,"void بلا قيمة راجعة."],
+[4,"ماذا يحدث في التمرير بالقيمة؟",["تتغير القيمة الأصلية","تُنسخ القيمة ولا يتأثر الأصل","يحدث خطأ","يُحذف المتغير"],1,"الدالة تعمل على نسخة."],
+[4,"أي رمز يدل على التمرير بالإشارة في C++؟",["*","&","#","@"],1,"& يمرر مرجعاً للمتغير."],
+[4,"ما الدالة التكرارية؟",["لا تعيد قيمة","تستدعي نفسها","تعمل مرة واحدة","تحتوي حلقة for"],1,"وتحتاج لشرط توقف."],
+[4,"ما وظيفة else if؟",["إنهاء البرنامج","إضافة شرط إضافي بعد if","تكرار الكود","تعريف دالة"],1,"تفحص شرطاً آخر إذا فشل السابق."],
+[5,"ما الخطوة الأولى لبناء برنامج يحل مشكلة حقيقية؟",["كتابة الكود","فهم المشكلة","الاختبار","النشر"],1,"تتبعها: تصميم الحل ثم الكتابة ثم الاختبار."],
+[5,"أي مما يلي خطأ نحوي؟",["القسمة على صفر","نسيان الفاصلة المنقوطة ;","نتيجة خاطئة","حلقة لا نهائية"],1,"يخالف قواعد اللغة."],
+[5,"القسمة على صفر أثناء التنفيذ مثال على خطأ...",["نحوي","وقت التشغيل","تصميم","توثيق"],1,"يظهر عند التشغيل."],
+[5,"برنامج يعمل لكن يعطي نتيجة خاطئة، فالخطأ غالباً...",["نحوي","منطقي","في المترجم","في الشاشة"],1,"المنطق يحتاج مراجعة."],
+[5,"ما وظيفة نقاط التوقف (Breakpoints)؟",["حذف الأخطاء تلقائياً","إيقاف التنفيذ عند سطر محدد","تسريع البرنامج","تعليق الكود"],1,"لفحص قيم المتغيرات."],
+[5,"ماذا يعرض Stack Trace؟",["تسلسل استدعاء الدوال عند الخطأ","قائمة المتغيرات فقط","حجم الذاكرة","اسم المبرمج"],0,"يرشد لموضع الخطأ."],
+[5,"أي جملة تقابل رمز المعين؟",["cout","if","return","#include"],1,"المعين قرار = if."],
+[5,"أي تعليمات تقابل رمز التكرار؟",["for / while","cin","main","int"],0,"تنفذ الحلقة."],
+[5,"ما الترتيب الصحيح لخطوات بناء برنامج؟",["اختبار ثم فهم ثم كتابة","فهم ثم تصميم ثم كتابة ثم اختبار","كتابة ثم تصميم","تصميم ثم فهم"],1,"من الفهم إلى الاختبار."],
+[5,"ما صيغة متوسط درجات الطلاب؟",["المجموع × العدد","المجموع ÷ العدد","العدد − المجموع","أكبر درجة"],1,"المتوسط = المجموع ÷ العدد."]];
+
+/* ===== الملخصات ===== */
+const $=s=>document.querySelector(s);
+let cur=0,ed=false;const KEY='sindal-edits';
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const cards=$('#chCards');
+CH.forEach((c,i)=>{const b=document.createElement('button');b.className='ch tilt';b.innerHTML=`<span class="n">${i+1}</span><span>${c.t}</span>`;b.onclick=()=>showCh(i);cards.append(b)});
+function showCh(i){
+  cur=i;
+  [...cards.children].forEach((b,j)=>b.classList.toggle('on',j==i));
+  $('#chTitle').textContent='الفصل '+(i+1)+': '+CH[i].t;drawViz(i);
+  const l=$('#chList');l.contentEditable=false;l.innerHTML='';
+  (saved[i]||CH[i].s).forEach(t=>{const li=document.createElement('li');li.textContent=t;l.append(li)});
+}
+const VIZ=[
+[{h:'رحلة بناء البرنامج (8 مراحل)',f:1,i:[['1 تحليل','oval'],['2 تصميم عام','rect'],['3 تصميم تفصيلي','rect'],['4 تنفيذ','rect'],['5 تكامل','rect'],['6 اختبار','rect'],['7 نشر','rect'],['8 صيانة','oval']]},
+ {h:'أهداف التصميم',i:[['⚡ الكفاءة','pill'],['🔄 المرونة والتوسع','pill'],['🛠️ القابلية للصيانة','pill'],['♻️ إعادة الاستخدام','pill']]}],
+[{h:'رموز خريطة التدفق',i:[['ابدأ / انتهِ','oval','بداية ونهاية'],['عملية','rect','معالجة'],['شرط؟','diam','قرار'],['إدخال / إخراج','para','قراءة وعرض']]},
+ {h:'الهياكل الثلاثة',i:[['التسلسل','pill','خطوة تلو أخرى'],['الاختيار','pill','if / else'],['التكرار','pill','حلقة']]},
+ {h:'مثال: أكبر عددين',f:1,i:[['ابدأ','oval'],['اقرأ X و Y','para'],['X &gt; Y؟','diam'],['اطبع الأكبر','rect'],['انتهِ','oval']]}],
+[{h:'مدخلات ← عمليات ← مخرجات',f:1,i:[['Input','para','cin'],['Process','rect','عمليات'],['Output','para','cout']]},
+ {h:'أنواع البيانات',i:[['int','pill','صحيح'],['double','pill','عشري'],['string','pill','نص'],['char','pill','حرف'],['bool','pill','true / false']]},
+ {h:'العوامل',i:[['+ − * / %','rect','حسابية'],['== != &gt; &lt;','rect','مقارنة'],['&amp;&amp; || !','rect','منطقية'],['=','rect','إسناد']]}],
+[{h:'الجمل الشرطية',i:[['if','diam','شرط'],['if-else','rect','مساران'],['else if','rect','شروط عدة'],['switch','rect','حالات']]},
+ {h:'الحلقات',i:[['for','pill','عدد معروف'],['while','pill','فحص أولاً'],['do-while','pill','مرة على الأقل']]},
+ {h:'الدوال',i:[['return','rect','تعيد قيمة'],['void','rect','بلا قيمة'],['recursive','rect','تستدعي نفسها']]}],
+[{h:'سلّم حل المشكلة',f:1,i:[['1 فهم','oval'],['2 تصميم','rect'],['3 كتابة','rect'],['4 اختبار','oval']]},
+ {h:'أنواع الأخطاء',i:[['Syntax','rect','نحوي'],['Runtime','rect','وقت التشغيل'],['Logical','rect','منطقي']]},
+ {h:'أدوات التصحيح',i:[['Debugger','pill'],['Breakpoint','pill'],['Stack Trace','pill']]}]];
+const TIP=['💡 رتّب المراحل الثمانية في دماغك مرة واحدة وهتفضل معاك طول الامتحان.','💡 احفظ شكل كل رمز: البيضاوي بداية ونهاية، المعين قرار، المستطيل عملية.','💡 فكّر في أي برنامج كأنه: يدخل شيء، يُعالَج، ويخرج نتيجة.','💡 افهم الفرق بين while و do-while وبين break و continue، فهي أكثر نقاط الالتباس.','💡 الخطوات واضحة: افهم، صمّم، اكتب، اختبر. كرّرها مع كل مسألة.'];
+let done={};try{done=JSON.parse(localStorage.getItem('sindal-done')||'{}')}catch(e){}
+function drawViz(i){
+  $('#chViz').innerHTML=VIZ[i].map(r=>`<div class="vr"><h4>${r.h}</h4><div class="fl">${r.i.map((x,k)=>(k&&r.f?'<span class="ar">←</span>':'')+`<div class="sh ${x[1]}">${x[0]}${x[2]?`<small>${x[2]}</small>`:''}</div>`).join('')}</div></div>`).join('');
+  $('#chTip').textContent=TIP[i];mark();
+}
+function mark(){
+  [...cards.children].forEach((b,j)=>b.classList.toggle('dn',!!done[j]));
+  const n=Object.keys(done).filter(k=>done[k]).length;
+  $('#prTx').textContent='📈 تقدمك: '+n+' من 5 فصول'+(n==5?' — مبروك، خلصت المنهج! 🏆':'');
+  $('#prBar').style.width=n*20+'%';
+  $('#doneBtn').textContent=done[cur]?'✅ تمت مذاكرته (اضغط للإلغاء)':'☑️ ذاكرت هذا الفصل';
+}
+$('#doneBtn').onclick=()=>{done[cur]=!done[cur];try{localStorage.setItem('sindal-done',JSON.stringify(done))}catch(e){};mark()};
+$('#testBtn').onclick=()=>{fc=cur+1;$('#chSel').value=fc;draw();document.querySelector('.tab[data-s=bank]').click();scrollTo({top:0,behavior:'smooth'})};
+showCh(0);
+
+/* ===== التبويبات ===== */
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x==t));
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==t.dataset.s));
+});
+
+/* ===== بنك الأسئلة ===== */
+const Q=[...TF.map((q,i)=>({id:'t'+i,type:'tf',ch:q[0],q:q[1],o:['صح','خطأ'],a:q[2]?0:1,e:q[3]})),
+         ...MC.map((q,i)=>({id:'m'+i,type:'mc',ch:q[0],q:q[1],o:q[2],a:q[3],e:q[4]}))];
+const ans={};let ft='all',fc=0;
+const types=[['all','الكل (100)'],['tf','صح وخطأ (50)'],['mc','اختيار من متعدد (50)']];
+types.forEach(([k,n])=>{const b=document.createElement('button');b.className='chip'+(k=='all'?' on':'');b.textContent=n;
+  b.onclick=()=>{ft=k;[...$('#typeBar').children].forEach(x=>x.classList.toggle('on',x==b));draw()};$('#typeBar').append(b)});
+$('#chSel').innerHTML='<option value="0">كل الفصول</option>'+CH.map((c,i)=>`<option value="${i+1}">الفصل ${i+1}: ${c.t}</option>`).join('');
+$('#chSel').onchange=e=>{fc=+e.target.value;draw()};
+$('#reset').onclick=()=>{for(const k in ans)delete ans[k];draw()};
+function draw(){
+  const L=Q.filter(q=>(ft=='all'||q.type==ft)&&(!fc||q.ch==fc));
+  const box=$('#qs');box.innerHTML='';
+  L.forEach((q,n)=>{
+    const d=document.createElement('div');d.className='q';
+    const m=document.createElement('div');m.className='meta';
+    m.innerHTML=`<span>${n+1}</span><span>الفصل ${q.ch}</span><span>${q.type=='tf'?'صح / خطأ':'اختيار من متعدد'}</span>`;
+    const h=document.createElement('h3');h.textContent=q.q;
+    const o=document.createElement('div');o.className='opts';
+    const ex=document.createElement('div');ex.className='ex';
+    q.o.forEach((t,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=()=>{ans[q.id]=i;paint(q,d,o,ex);stats(L)};o.append(b)});
+    d.append(m,h,o,ex);box.append(d);paint(q,d,o,ex);
+  });
+  stats(L);
+}
+function paint(q,d,o,ex){
+  const a=ans[q.id];if(a===undefined)return;
+  d.classList.add('done');
+  [...o.children].forEach((b,i)=>{b.disabled=true;if(i==q.a)b.classList.add('ok');else if(i==a)b.classList.add('no')});
+  ex.textContent=(a==q.a?'✅ إجابة صحيحة. ':'❌ إجابة خاطئة. الصحيح: '+q.o[q.a]+'. ')+q.e;
+}
+function stats(L){
+  const A=L.filter(q=>ans[q.id]!==undefined),C=A.filter(q=>ans[q.id]==q.a).length;
+  $('#sT').textContent=L.length;$('#sA').textContent=A.length;$('#sC').textContent=C;
+  $('#sP').textContent=(A.length?Math.round(C/A.length*100):0)+'%';
+  $('#pg').style.width=(L.length?A.length/L.length*100:0)+'%';
+  const r=$('#res');
+  if(L.length&&A.length==L.length){const p=Math.round(C/L.length*100);
+    r.style.display='block';r.textContent=`🏆 درجتك ${C} من ${L.length} (${p}%) — `+(p>=85?'أسطورة العقرب! 🦂🔥':p>=60?'مستوى ممتاز، كمّل!':'راجع الملخصات وأعد المحاولة 💪')}
+  else r.style.display='none';
+}
+draw();
+
+/* ===== أنيميشن الرموز المتساقطة ===== */
+(()=>{
+  const cv=$('#rain'),x=cv.getContext('2d'),S=['{ }','</>','( )','[ ]','=>','&&','0','1','int','if','for','C++','#','; ','◇','▭','⬭'];
+  let W,H,P=[];
+  const fit=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;const n=Math.min(70,Math.floor(W/16));
+    P=Array.from({length:n},()=>mk(true))};
+  const mk=r=>({x:Math.random()*W,y:r?Math.random()*H:-30,v:.5+Math.random()*1.4,s:14+Math.random()*16,t:S[Math.random()*S.length|0],o:.12+Math.random()*.2,p:Math.random()*6,c:Math.random()<.5?'107,63,29':'184,137,59'});
+  addEventListener('resize',fit);fit();
+  const go=matchMedia('(prefers-reduced-motion:reduce)').matches?0:1;
+  (function f(t){
+    x.clearRect(0,0,W,H);
+    P.forEach((q,i)=>{
+      if(go){q.y+=q.v;q.x+=Math.sin(t/900+q.p)*.4}
+      if(q.y>H+30)P[i]=mk(false);
+      x.font=`700 ${q.s}px monospace`;x.fillStyle=`rgba(${q.c},${q.o})`;x.fillText(q.t,q.x,q.y);
+    });
+    if(!document.hidden)requestAnimationFrame(f);else setTimeout(()=>requestAnimationFrame(f),500);
+  })(0);
+})();
+
+/* ===== تأثير 3D للكروت ===== */
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)
+document.addEventListener('pointermove',e=>{
+  const t=e.target.closest&&e.target.closest('.tilt');
+  document.querySelectorAll('.tilt').forEach(c=>{if(c!==t)c.style.transform=''});
+  if(!t)return;const r=t.getBoundingClientRect();
+  const px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;
+  t.style.transform=`rotateX(${-py*18}deg) rotateY(${px*18}deg) translateZ(10px)`;
+});
+document.addEventListener('pointerleave',()=>document.querySelectorAll('.tilt').forEach(c=>c.style.transform=''));
+</script>
+</body>
+</html>
